@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171326">
+<title>Birthday Surprise💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--bg:#171326;--pink:#ff9fca;--lav:#c5b2ff;--cream:#fff2e8;--muted:#c5bdd6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#49305d,transparent 36%),radial-gradient(ellipse at 85% 30%,#3a2b59,transparent 32%),var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;overflow:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;color:#fff2c9;opacity:.7;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.6)}}
+.screen{position:relative;z-index:1;height:100vh;height:100svh;min-height:100vh;width:100%;display:none;align-items:flex-start;justify-content:center;padding:24px 18px 34px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.screen.active{display:flex;animation:screenIn .45s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.content{width:min(720px,100%);text-align:center;margin:auto;flex:0 0 auto;padding-block:14px}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lav);font-weight:700}
+h1,h2{font-family:'Playfair Display',Georgia,serif}
+h1{font-size:clamp(3rem,10vw,6rem);line-height:1.02;margin:20px 0}
+h1 span{display:block;background:linear-gradient(100deg,#ffb0d1,#d4c2ff,#ffe1b9);background-clip:text;-webkit-background-clip:text;color:transparent}
+h2{font-size:clamp(2rem,6vw,3.3rem);margin:13px 0 18px}
+p{line-height:1.85;color:var(--muted)}
+.btn{border:0;border-radius:50px;padding:14px 24px;background:linear-gradient(110deg,#ff91bd,#a993f5);color:#24172f;font:700 .95rem 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 10px 30px #e18bbd35;transition:.2s;margin:8px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 35px #e18bbd55}
+.btn.secondary{background:#ffffff12;border:1px solid #ffffff35;color:var(--cream);box-shadow:none}
+.envelope-wrap{margin:30px auto 24px;width:190px;height:145px;position:relative;cursor:pointer;filter:drop-shadow(0 15px 25px #0005);animation:float 3s ease-in-out infinite}
+.envelope{position:absolute;inset:0;background:#e994b9;border-radius:10px;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:#f5b8d0;clip-path:polygon(0 0,50% 55%,100% 0)}
+.envelope:after{content:"";position:absolute;inset:0;background:#d978a5;clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.seal{position:absolute;z-index:2;left:50%;top:53%;transform:translate(-50%,-50%);font-size:30px}
+@keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
+.cake{font-size:clamp(4.2rem,15vw,7.5rem);line-height:1.1;margin:8px 0;filter:drop-shadow(0 10px 25px #ff9fca66);animation:bob 2.4s ease-in-out infinite}
+#s2 h1{font-size:clamp(2.35rem,8vw,5rem);line-height:1.02;margin:12px 0}
+#s2 p{margin:12px auto 18px;max-width:540px}
+#s2 .btn{position:relative;z-index:3;min-height:48px;touch-action:manipulation}
+@keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+.glass{background:linear-gradient(145deg,#ffffff14,#ffffff07);border:1px solid #ffffff22;border-radius:28px;padding:clamp(22px,5vw,38px);box-shadow:0 20px 65px #08051155;backdrop-filter:blur(12px)}
+.progress{position:fixed;z-index:5;top:0;left:0;width:100%;height:4px;background:#ffffff16}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff91bd,#a993f5);transition:width .4s}
+.dots{display:flex;gap:7px;justify-content:center;margin:20px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:#ffffff35}
+.dots i.on{background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.memory{border:1px solid #ffffff24;border-radius:20px;background:#ffffff0b;color:var(--cream);padding:18px 10px;cursor:pointer;min-height:130px;transition:.2s;font:inherit}
+.memory:hover{transform:translateY(-5px);background:#ffffff16}
+.memory .emoji{display:block;font-size:2rem;margin-bottom:9px}
+.memory small{display:block;color:var(--muted);margin-top:6px}
+.memory-detail{display:none;text-align:left;line-height:1.8;background:#ffffff0c;border:1px solid #ffffff20;border-radius:18px;padding:18px;margin:15px 0;animation:screenIn .4s ease}
+.letter-text{font-size:1rem;line-height:2;text-align:left;color:#eee5f4}
+.letter-text strong{color:#ffc0d9}
+.secret{font-size:clamp(1.1rem,4vw,1.5rem);line-height:1.9}
+.confetti{position:fixed;top:-25px;z-index:10;pointer-events:none;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:0}}
+footer{color:#a99fba;font-size:.8rem;margin-top:25px}
+@media(max-width:560px){
+ .memory-grid{grid-template-columns:1fr}
+ .memory{min-height:auto;padding:15px}
+ .screen{padding:16px 16px 28px}
+ .content{padding-block:10px}
+ .glass{border-radius:22px}
+ #s2 h1{font-size:clamp(2.1rem,10vw,3.4rem)}
+ #s2 .cake{font-size:5rem}
+}
+button{position:relative;z-index:2;touch-action:manipulation}
+
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="progress"><span id="progressBar"></span></div>
+
+<!-- SCREEN 1: WELCOME -->
+<section class="screen active" id="s1">
+ <div class="content">
+  <div class="eyebrow">✦ a little something for someone special ✦</div>
+  <div class="envelope-wrap" onclick="go(2)" aria-label="Open envelope">
+   <div class="envelope"><div class="seal">♡</div></div>
+  </div>
+  <h1>Hey, <span>Bestie!</span></h1>
+  <p>Someone has made a tiny corner of the internet just for you.<br>And no… it's not a prank. Probably. 😂</p>
+  <button class="btn" onclick="go(2)">Open your surprise 💌</button>
+  <footer>Made with a little love and lots of friendship.</footer>
+ </div>
+</section>
+
+<!-- SCREEN 2: COUNTDOWN-STYLE REVEAL -->
+<section class="screen" id="s2">
+ <div class="content">
+  <div class="eyebrow">✦ the day is finally here ✦</div>
+  <div class="cake">🎂</div>
+  <h1>HAPPY BIRTHDAY <span>NIKHIL!</span></h1>
+  <p>Today, the world gets to celebrate you.<br>And your bestie gets to annoy you with a whole website. 😌</p>
+  <button class="btn" type="button" onclick="celebrate();go(3)">Let's celebrate! 🎉</button>
+ </div>
+</section>
+
+<!-- SCREEN 3: FRIENDSHIP STORY -->
+<section class="screen" id="s3">
+ <div class="content glass">
+  <div class="eyebrow">✦ chapter one · our story ✦</div>
+  <h2>Almost 4 years?! </h2>
+  <p>It all started in 10th standard. Who knew that one chapter would turn into so many memories?</p>
+  <div style="font-size:3rem;margin:18px">📚 ➜ 😂 ➜ 🫶</div>
+  <p>From school days to all the random moments since then, I'm really glad our paths crossed.</p>
+  <button class="btn" onclick="go(4)">Unlock our memories →</button>
+ </div>
+</section>
+
+<!-- SCREEN 4: CLICKABLE MEMORY CARDS -->
+<section class="screen" id="s4">
+ <div class="content glass">
+  <div class="eyebrow">✦ little pieces of our friendship ✦</div>
+  <h2>Tap to reveal a memory 💫</h2>
+  <p>Three tiny reminders of our friendship. Open each one!</p>
+  <div class="memory-grid">
+   <button class="memory" onclick="showMemory(0)"><span class="emoji">📚</span><b>The beginning</b><small>Tap to open</small></button>
+   <button class="memory" onclick="showMemory(1)"><span class="emoji">😂</span><b>The madness</b><small>Tap to open</small></button>
+   <button class="memory" onclick="showMemory(2)"><span class="emoji">🫶</span><b>Still us</b><small>Tap to open</small></button>
+  </div>
+  <div class="memory-detail" id="memoryDetail"></div>
+  <button class="btn" onclick="go(5)">Next surprise →</button>
+ </div>
+</section>
+
+<!-- SCREEN 5: LETTER -->
+<section class="screen" id="s5">
+ <div class="content glass">
+  <div class="eyebrow">✦ a letter, just for you ✦</div>
+  <div style="font-size:2.8rem">💌</div>
+  <h2>Dear Bestie,</h2>
+  <div class="letter-text">
+   Happiest birthday to one of my favourite friend! 🥳<br><br>
+   Who knew that the friendship starting in 10th standard would turn into almost four years of memories, laughter, random conversations, silly jokes and unforgettable moments?<br><br>
+   Thank you for being you — for all the laughs, the madness, and for making even ordinary days a little more special. You're officially getting older, but don't worry… maturity is still loading. 😂<br><br>
+   Jokes apart, I genuinely wish you endless happiness, good health, success in everything you do, and all the things your heart wishes for. May this year bring you beautiful surprises, exciting adventures and countless reasons to smile.<br><br>
+   No matter how busy life gets or where we end up, I hope we never run out of things to laugh about. Here's to more years of friendship and many more birthday celebrations!<br><br>
+   <strong>Stay happy, stay crazy, and never change. You deserve the absolute best. 💗</strong>
+  </div>
+  <p style="color:var(--pink);font-family:'Playfair Display',serif;font-size:1.3rem">Your bestie, always ♡</p>
+  <button class="btn" onclick="go(6)">There's one last thing… →</button>
+ </div>
+</section>
+
+<!-- SCREEN 6: FINAL SECRET -->
+<section class="screen" id="s6">
+ <div class="content">
+  <div class="eyebrow">✦ the final surprise ✦</div>
+  <div style="font-size:4rem">🎁</div>
+  <h2>One last thing…</h2>
+  <p>Are you ready for your official birthday wish?</p>
+  <button class="btn" onclick="revealFinal()">Open your final gift 💖</button>
+  <div class="glass" id="finalGift" style="display:none;margin-top:22px">
+   <div style="font-size:3rem">🎊💗🎈</div>
+   <div class="secret">
+    May your smile stay bright, your dreams get bigger, your worries get smaller, and your life be filled with people who genuinely care about you.<br><br>
+    Keep winning, keep laughing, and keep being your wonderfully crazy self.<br><br>
+    <strong>And yes, you owe me birthday treats. No excuses. 😌😂</strong><br><br>
+    <span style="color:var(--pink);font-family:'Playfair Display',serif">Happy Birthday, Frienduuu! 🥳</span>
+   </div>
+  </div>
+  <button class="btn secondary" onclick="go(1)">↺ Relive the surprise</button>
+  <footer>Made with ♥ by your bestie.</footer>
+ </div>
+</section>
+
+<script>
+// Twinkling background stars
+const starBox=document.getElementById('stars');
+for(let i=0;i<75;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ s.textContent=Math.random()>.5?'✦':'·';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.fontSize=(8+Math.random()*14)+'px';
+ s.style.animationDelay=Math.random()*4+'s';
+ starBox.appendChild(s);
+}
+
+// Switch between full-screen chapters
+let current=1;
+function go(n){
+ document.getElementById('s'+current).classList.remove('active');
+ current=n;
+ const nextScreen=document.getElementById('s'+current);
+ nextScreen.classList.add('active');
+ nextScreen.scrollTop=0;
+ document.getElementById('progressBar').style.width=((n-1)/5*100)+'%';
+}
+
+// Interactive memory cards
+const memories=[
+ "Remember 10th standard? That's where this whole friendship story began. A simple beginning that became something really special. 📚",
+ "The random conversations, silly jokes, endless teasing and all the moments that made us laugh. Life would be boring without this madness. 😂",
+ "Almost four years later, we're still here! Here's to more memories, more laughter and a friendship that keeps growing. 🫶"
+];
+function showMemory(index){
+ const box=document.getElementById('memoryDetail');
+ box.style.display='block';
+ box.textContent=memories[index];
+}
+
+// Confetti celebration
+function celebrate(){
+ const symbols=['💗','✨','🎉','🌸','🎈','💖','🥳','⭐'];
+ for(let i=0;i<55;i++){
+  const el=document.createElement('span');
+  el.className='confetti';
+  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize=(15+Math.random()*20)+'px';
+  el.style.animationDuration=(2.5+Math.random()*2)+'s';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),5000);
+ }
+}
+
+// Reveal final gift only when clicked
+function revealFinal(){
+ document.getElementById('finalGift').style.display='block';
+ celebrate();
+}
+</script>
+</body>
+</html>
